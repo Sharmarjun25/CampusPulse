@@ -1,0 +1,38 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - echo "Installing backend dependencies..."
+      - cd backend && npm ci
+      - echo "Installing frontend dependencies..."
+      - cd ../frontend && npm ci
+      - cd ..
+
+  pre_build:
+    commands:
+      - echo "Running backend unit tests..."
+      - cd backend && npm test
+      - cd ..
+      - echo "Validating SAM template..."
+      - sam validate --template infrastructure/template.yaml
+
+  build:
+    commands:
+      - echo "Building SAM application..."
+      - sam build --template infrastructure/template.yaml --build-dir .aws-sam/build
+      - echo "Packaging SAM template..."
+      - sam package --template-file .aws-sam/build/template.yaml --s3-bucket $ARTIFACT_BUCKET --output-template-file packaged.yaml
+      - echo "Building React frontend..."
+      - cd frontend && npm run build
+      - cd ..
+
+artifacts:
+  files:
+    - packaged.yaml
+    - frontend/dist/**/*
+    - infrastructure/samconfig.toml
+  discard-paths: no
+

@@ -1,0 +1,20 @@
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "campuspulse-dev"
+resolve_s3 = true
+s3_prefix = "campuspulse-dev"
+region = "ap-south-1"
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+parameter_overrides = "Environment=dev"
+
+[prod.deploy.parameters]
+stack_name = "campuspulse-prod"
+resolve_s3 = true
+s3_prefix = "campuspulse-prod"
+region = "ap-south-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+parameter_overrides = "Environment=prod"
+

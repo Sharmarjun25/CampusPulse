@@ -1,0 +1,485 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  CampusPulse - Serverless Student Feedback & Analytics Platform
+  with API Gateway, Lambda (Node.js 22.x), DynamoDB, Cognito, S3 Static Website Hosting,
+  CodeDeploy Canary10Percent5Minutes, CloudWatch Alarms/Dashboard, and SNS.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - prod
+    Description: Deployment environment (dev or prod)
+
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Optional email address for SNS operational & rollback alerts
+
+Conditions:
+  IsProd: !Equals [!Ref Environment, prod]
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 10
+    MemorySize: 256
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        FEEDBACK_TABLE: !Ref FeedbackTable
+        ALLOWED_ORIGIN: "*"
+        ENVIRONMENT: !Ref Environment
+
+Resources:
+  # ============================================================================
+  # 1. DYNAMODB TABLE
+  # ============================================================================
+  FeedbackTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub CampusPulseFeedback-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: !If [IsProd, true, false]
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: !If [IsProd, true, false]
+      AttributeDefinitions:
+        - AttributeName: feedbackId
+          AttributeType: S
+        - AttributeName: entityType
+          AttributeType: S
+        - AttributeName: subject
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: feedbackId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: EntityTypeCreatedAtIndex
+          KeySchema:
+            - AttributeName: entityType
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: SubjectCreatedAtIndex
+          KeySchema:
+            - AttributeName: subject
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  # ============================================================================
+  # 2. COGNITO USER POOL & ADMIN GROUP
+  # ============================================================================
+  AdminUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub CampusPulseAdmins-${Environment}
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+
+  AdminUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub CampusPulseWebClient-${Environment}
+      UserPoolId: !Ref AdminUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_PASSWORD_AUTH
+
+  AdminUserGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: Admin
+      Description: CampusPulse Administrators
+      UserPoolId: !Ref AdminUserPool
+
+  # ============================================================================
+  # 3. SNS TOPIC FOR DEPLOYMENT & ALARM NOTIFICATIONS
+  # ============================================================================
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub CampusPulseAlerts-${Environment}
+
+  AlertsEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref AlertsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  # ============================================================================
+  # 4. API GATEWAY REST API
+  # ============================================================================
+  CampusPulseApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub CampusPulseApi-${Environment}
+      StageName: !Ref Environment
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: "'*'"
+      Auth:
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt AdminUserPool.Arn
+
+  # ============================================================================
+  # 5. LAMBDA FUNCTIONS WITH CANARY10PERCENT5MINUTES & ROLLBACK ALARMS
+  # ============================================================================
+  CreateFeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub CampusPulse-CreateFeedback-${Environment}
+      CodeUri: ../backend/
+      Handler: functions/createFeedback/index.handler
+      AutoPublishAlias: live
+      DeploymentPreference:
+        Enabled: !If [IsProd, true, false]
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref CreateFeedbackErrorAlarm
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref FeedbackTable
+      Events:
+        PostFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /feedback
+            Method: post
+
+  GetFeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub CampusPulse-GetFeedback-${Environment}
+      CodeUri: ../backend/
+      Handler: functions/getFeedback/index.handler
+      AutoPublishAlias: live
+      DeploymentPreference:
+        Enabled: !If [IsProd, true, false]
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref GetFeedbackErrorAlarm
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref FeedbackTable
+      Events:
+        ListFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /feedback
+            Method: get
+            Auth:
+              Authorizer: CognitoAuthorizer
+        GetFeedbackById:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /feedback/{id}
+            Method: get
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  UpdateFeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub CampusPulse-UpdateFeedback-${Environment}
+      CodeUri: ../backend/
+      Handler: functions/updateFeedback/index.handler
+      AutoPublishAlias: live
+      DeploymentPreference:
+        Enabled: !If [IsProd, true, false]
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref UpdateFeedbackErrorAlarm
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref FeedbackTable
+      Events:
+        UpdateFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /feedback/{id}
+            Method: put
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  DeleteFeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub CampusPulse-DeleteFeedback-${Environment}
+      CodeUri: ../backend/
+      Handler: functions/deleteFeedback/index.handler
+      AutoPublishAlias: live
+      DeploymentPreference:
+        Enabled: !If [IsProd, true, false]
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref DeleteFeedbackErrorAlarm
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref FeedbackTable
+      Events:
+        DeleteFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /feedback/{id}
+            Method: delete
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  GetAnalyticsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub CampusPulse-GetAnalytics-${Environment}
+      CodeUri: ../backend/
+      Handler: functions/getAnalytics/index.handler
+      AutoPublishAlias: live
+      DeploymentPreference:
+        Enabled: !If [IsProd, true, false]
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref GetAnalyticsErrorAlarm
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref FeedbackTable
+      Events:
+        GetAnalytics:
+          Type: Api
+          Properties:
+            RestApiId: !Ref CampusPulseApi
+            Path: /analytics
+            Method: get
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  # ============================================================================
+  # 6. CLOUDWATCH ALARMS (CONNECTED TO CODEDEPLOY & SNS)
+  # ============================================================================
+  CreateFeedbackErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-CreateFeedback-Errors-${Environment}
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref CreateFeedbackFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  GetFeedbackErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-GetFeedback-Errors-${Environment}
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GetFeedbackFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  UpdateFeedbackErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-UpdateFeedback-Errors-${Environment}
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref UpdateFeedbackFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  DeleteFeedbackErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-DeleteFeedback-Errors-${Environment}
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref DeleteFeedbackFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  GetAnalyticsErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-GetAnalytics-Errors-${Environment}
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GetAnalyticsFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  Api5xxErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-Api5XX-${Environment}
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: !Sub CampusPulseApi-${Environment}
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 2
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  # ============================================================================
+  # 7. CLOUDWATCH DASHBOARD
+  # ============================================================================
+  CampusPulseDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub CampusPulse-${Environment}
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "Lambda Invocations & Errors",
+                "region": "${AWS::Region}",
+                "metrics": [
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${CreateFeedbackFunction}"],
+                  [".", "Errors", ".", "."],
+                  [".", "Invocations", ".", "${GetFeedbackFunction}"],
+                  [".", "Errors", ".", "."],
+                  [".", "Invocations", ".", "${GetAnalyticsFunction}"],
+                  [".", "Errors", ".", "."]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "API Gateway 4XX & 5XX Errors",
+                "region": "${AWS::Region}",
+                "metrics": [
+                  ["AWS/ApiGateway", "Count", "ApiName", "CampusPulseApi-${Environment}"],
+                  [".", "4XXError", ".", "."],
+                  [".", "5XXError", ".", "."]
+                ]
+              }
+            }
+          ]
+        }
+
+  # ============================================================================
+  # 8. S3 STATIC WEBSITE HOSTING FOR REACT FRONTEND (HTTP)
+  # ============================================================================
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub campuspulse-frontend-${Environment}-${AWS::AccountId}
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: false
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: false
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: PublicReadForStaticWebsite
+            Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub "${FrontendBucket.Arn}/*"
+
+Outputs:
+  ApiBaseUrl:
+    Description: API Gateway REST API base URL
+    Value: !Sub "https://${CampusPulseApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}"
+  UserPoolId:
+    Description: Cognito User Pool ID
+    Value: !Ref AdminUserPool
+  UserPoolClientId:
+    Description: Cognito User Pool Client ID
+    Value: !Ref AdminUserPoolClient
+  FrontendBucketName:
+    Description: S3 bucket for React dist/
+    Value: !Ref FrontendBucket
+  FrontendWebsiteUrl:
+    Description: S3 Static Website URL (HTTP)
+    Value: !GetAtt FrontendBucket.WebsiteURL
+  AlertsTopicArn:
+    Description: SNS Topic ARN for deployment & alarm notifications
+    Value: !Ref AlertsTopic
