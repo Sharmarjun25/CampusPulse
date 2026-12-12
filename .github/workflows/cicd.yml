@@ -1,5 +1,5 @@
 name: CampusPulse CI/CD
-
+# Verify GitHub OIDC authentication
 on:
   push:
     branches:
