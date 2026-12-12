@@ -192,7 +192,7 @@ Resources:
                 ActionMode: CREATE_UPDATE
                 StackName: campuspulse-dev
                 TemplatePath: SourceOutput::packaged.yaml
-                Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM
+                Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM,CAPABILITY_AUTO_EXPAND
                 ParameterOverrides: '{"Environment":"dev"}'
                 RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
@@ -223,7 +223,7 @@ Resources:
                 ActionMode: CREATE_UPDATE
                 StackName: campuspulse-prod
                 TemplatePath: SourceOutput::packaged.yaml
-                Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM
+                Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM,CAPABILITY_AUTO_EXPAND
                 ParameterOverrides: '{"Environment":"prod"}'
                 RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
