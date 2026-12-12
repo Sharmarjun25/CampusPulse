@@ -96,6 +96,11 @@ Resources:
                   - iam:CreateServiceLinkedRole
                 Resource: '*'
 
+              - Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                Resource: !Sub 'arn:aws:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31'
+
   CodePipelineRole:
     Type: AWS::IAM::Role
     Properties:
