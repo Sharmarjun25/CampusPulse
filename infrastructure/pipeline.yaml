@@ -1,28 +1,43 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: >
-  CampusPulse CI/CD Pipeline:
-  GitHub (CodeConnections) -> CodePipeline -> CodeBuild -> Dev Deploy -> Manual Approval -> Prod Canary Deploy
 
-Parameters:
-  GitHubConnectionArn:
-    Type: String
-    Description: ARN of the AWS CodeConnections GitHub connection
-  GitHubRepo:
-    Type: String
-    Description: GitHub repository in owner/repo format (e.g. student/CampusPulse)
-  GitHubBranch:
-    Type: String
-    Default: main
+Description: CampusPulse CI/CD Pipeline without CodeBuild
 
 Resources:
+
   PipelineArtifactBucket:
     Type: AWS::S3::Bucket
     Properties:
-      BucketName: !Sub campuspulse-pipeline-artifacts-${AWS::AccountId}
+      BucketName: !Sub campuspulse-pipeline-artifacts-${AWS::AccountId}-${AWS::Region}
       VersioningConfiguration:
         Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
 
-  CodeBuildRole:
+  PipelineArtifactBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PipelineArtifactBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource:
+              - !GetAtt PipelineArtifactBucket.Arn
+              - !Sub '${PipelineArtifactBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: false
+
+  CloudFormationExecutionRole:
     Type: AWS::IAM::Role
     Properties:
       AssumeRolePolicyDocument:
@@ -30,29 +45,56 @@ Resources:
         Statement:
           - Effect: Allow
             Principal:
-              Service: codebuild.amazonaws.com
+              Service: cloudformation.amazonaws.com
             Action: sts:AssumeRole
-      ManagedPolicyArns:
-        - arn:aws:iam::aws:policy/AWSCodeBuildDeveloperAccess
-        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+      Policies:
+        - PolicyName: CampusPulseDeploymentPermissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - apigateway:*
+                  - cognito-idp:*
+                  - codedeploy:*
+                  - cloudwatch:*
+                  - dynamodb:*
+                  - lambda:*
+                  - logs:*
+                  - sns:*
+                  - s3:*
+                  - xray:PutTelemetryRecords
+                  - xray:PutTraceSegments
+                Resource: '*'
 
-  CampusPulseBuildProject:
-    Type: AWS::CodeBuild::Project
-    Properties:
-      Name: CampusPulse-BuildAndTest
-      ServiceRole: !GetAtt CodeBuildRole.Arn
-      Artifacts:
-        Type: CODEPIPELINE
-      Environment:
-        Type: LINUX_CONTAINER
-        ComputeType: BUILD_GENERAL1_SMALL
-        Image: aws/codebuild/amazonlinux2-x86_64-standard:5.0
-        EnvironmentVariables:
-          - Name: ARTIFACT_BUCKET
-            Value: !Ref PipelineArtifactBucket
-      Source:
-        Type: CODEPIPELINE
-        BuildSpec: buildspec.yml
+              - Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:PutRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                  - iam:PassRole
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:CreatePolicy
+                  - iam:DeletePolicy
+                  - iam:GetPolicy
+                  - iam:GetPolicyVersion
+                  - iam:CreatePolicyVersion
+                  - iam:DeletePolicyVersion
+                  - iam:ListPolicyVersions
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListRolePolicies
+                Resource: '*'
+
+              - Effect: Allow
+                Action:
+                  - iam:CreateServiceLinkedRole
+                Resource: '*'
 
   CodePipelineRole:
     Type: AWS::IAM::Role
@@ -64,96 +106,137 @@ Resources:
             Principal:
               Service: codepipeline.amazonaws.com
             Action: sts:AssumeRole
-      ManagedPolicyArns:
-        - arn:aws:iam::aws:policy/AdministratorAccess
+
+      Policies:
+        - PolicyName: CampusPulsePipelinePermissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetBucketLocation
+                  - s3:GetBucketVersioning
+                  - s3:ListBucket
+                Resource: !GetAtt PipelineArtifactBucket.Arn
+
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectVersion
+                  - s3:PutObject
+                  - s3:AbortMultipartUpload
+                Resource: !Sub '${PipelineArtifactBucket.Arn}/*'
+
+              - Effect: Allow
+                Action:
+                  - cloudformation:CreateStack
+                  - cloudformation:UpdateStack
+                  - cloudformation:DescribeStacks
+                  - cloudformation:DescribeStackEvents
+                  - cloudformation:DescribeChangeSet
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:ExecuteChangeSet
+                  - cloudformation:DeleteChangeSet
+                Resource: '*'
+
+              - Effect: Allow
+                Action:
+                  - iam:PassRole
+                Resource: !GetAtt CloudFormationExecutionRole.Arn
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: cloudformation.amazonaws.com
 
   CampusPulsePipeline:
     Type: AWS::CodePipeline::Pipeline
+    DependsOn:
+      - PipelineArtifactBucketPolicy
     Properties:
       Name: CampusPulse-CICD-Pipeline
       RoleArn: !GetAtt CodePipelineRole.Arn
+
       ArtifactStore:
         Type: S3
         Location: !Ref PipelineArtifactBucket
+
       Stages:
+
         - Name: Source
           Actions:
-            - Name: GitHubSource
+            - Name: S3Source
+              RunOrder: 1
               ActionTypeId:
                 Category: Source
                 Owner: AWS
-                Provider: CodeStarSourceConnection
+                Provider: S3
                 Version: '1'
               Configuration:
-                ConnectionArn: !Ref GitHubConnectionArn
-                FullRepositoryId: !Ref GitHubRepo
-                BranchName: !Ref GitHubBranch
+                S3Bucket: !Ref PipelineArtifactBucket
+                S3ObjectKey: releases/campuspulse-release.zip
+                PollForSourceChanges: 'false'
               OutputArtifacts:
                 - Name: SourceOutput
-
-        - Name: BuildAndTest
-          Actions:
-            - Name: CodeBuild
-              ActionTypeId:
-                Category: Build
-                Owner: AWS
-                Provider: CodeBuild
-                Version: '1'
-              InputArtifacts:
-                - Name: SourceOutput
-              OutputArtifacts:
-                - Name: BuildOutput
-              Configuration:
-                ProjectName: !Ref CampusPulseBuildProject
 
         - Name: DeployDev
           Actions:
             - Name: DeployDevStack
+              RunOrder: 1
               ActionTypeId:
                 Category: Deploy
                 Owner: AWS
                 Provider: CloudFormation
                 Version: '1'
               InputArtifacts:
-                - Name: BuildOutput
+                - Name: SourceOutput
               Configuration:
                 ActionMode: CREATE_UPDATE
                 StackName: campuspulse-dev
-                TemplatePath: BuildOutput::packaged.yaml
+                TemplatePath: SourceOutput::packaged.yaml
                 Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM
                 ParameterOverrides: '{"Environment":"dev"}'
-                RoleArn: !GetAtt CodePipelineRole.Arn
+                RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
         - Name: ProductionApproval
           Actions:
             - Name: ManualApproval
+              RunOrder: 1
               ActionTypeId:
                 Category: Approval
                 Owner: AWS
                 Provider: Manual
                 Version: '1'
               Configuration:
-                CustomData: "Approve production deployment (triggers CodeDeploy Canary10Percent5Minutes)"
+                CustomData: Approve deployment to the CampusPulse production environment.
 
         - Name: DeployProd
           Actions:
             - Name: DeployProdStack
+              RunOrder: 1
               ActionTypeId:
                 Category: Deploy
                 Owner: AWS
                 Provider: CloudFormation
                 Version: '1'
               InputArtifacts:
-                - Name: BuildOutput
+                - Name: SourceOutput
               Configuration:
                 ActionMode: CREATE_UPDATE
                 StackName: campuspulse-prod
-                TemplatePath: BuildOutput::packaged.yaml
+                TemplatePath: SourceOutput::packaged.yaml
                 Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM
                 ParameterOverrides: '{"Environment":"prod"}'
-                RoleArn: !GetAtt CodePipelineRole.Arn
+                RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
 Outputs:
+
   PipelineName:
+    Description: CampusPulse CodePipeline name
     Value: !Ref CampusPulsePipeline
 
+  ArtifactBucketName:
+    Description: S3 bucket used for pipeline artifacts
+    Value: !Ref PipelineArtifactBucket
+
+  CloudFormationExecutionRoleArn:
+    Description: CloudFormation deployment role
+    Value: !GetAtt CloudFormationExecutionRole.Arn

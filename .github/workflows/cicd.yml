@@ -1,0 +1,224 @@
+name: CampusPulse CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  PIPELINE_NAME: CampusPulse-CICD-Pipeline
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup AWS SAM
+        uses: aws-actions/setup-sam@v2
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get Artifact Bucket
+        run: |
+          BUCKET=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-pipeline \
+            --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucketName'].OutputValue" \
+            --output text)
+          echo "ARTIFACT_BUCKET=$BUCKET" >> $GITHUB_ENV
+
+      - name: Install Backend Dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run Backend Tests
+        working-directory: backend
+        run: npm test
+
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run Frontend Lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Validate SAM Template
+        run: sam validate --template-file infrastructure/template.yaml
+
+      - name: Build SAM Application
+        run: sam build --template-file infrastructure/template.yaml
+
+      - name: Package SAM Application
+        run: |
+          sam package \
+            --template-file .aws-sam/build/template.yaml \
+            --s3-bucket "$ARTIFACT_BUCKET" \
+            --output-template-file packaged.yaml
+
+      - name: Upload Deployment Package
+        run: |
+          zip deployment.zip packaged.yaml
+
+          aws s3 cp deployment.zip \
+            "s3://$ARTIFACT_BUCKET/releases/campuspulse-release.zip"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: campuspulse-build
+          path: packaged.yaml
+
+  deploy:
+    name: Trigger AWS CodePipeline
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Start CodePipeline
+        run: |
+          aws codepipeline start-pipeline-execution \
+            --name "$PIPELINE_NAME"
+
+      - name: Wait for CodePipeline
+        run: |
+          echo "Waiting for CodePipeline..."
+
+          while true; do
+            sleep 20
+
+            EXECUTION_ID=$(aws codepipeline list-pipeline-executions \
+              --pipeline-name "$PIPELINE_NAME" \
+              --max-results 1 \
+              --query 'pipelineExecutionSummaries[0].pipelineExecutionId' \
+              --output text)
+
+            STATUS=$(aws codepipeline get-pipeline-execution \
+              --pipeline-name "$PIPELINE_NAME" \
+              --pipeline-execution-id "$EXECUTION_ID" \
+              --query 'pipelineExecution.status' \
+              --output text)
+
+            echo "Pipeline status: $STATUS"
+
+            if [ "$STATUS" = "Succeeded" ]; then
+              break
+            fi
+
+            if [ "$STATUS" = "Failed" ] || [ "$STATUS" = "Stopped" ]; then
+              echo "Pipeline deployment failed."
+              exit 1
+            fi
+          done
+
+  frontend:
+    name: Deploy Frontend
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build and Deploy Dev Frontend
+        working-directory: frontend
+        run: |
+          API_URL=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiBaseUrl'].OutputValue" \
+            --output text)
+
+          USER_POOL=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='UserPoolId'].OutputValue" \
+            --output text)
+
+          CLIENT_ID=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='UserPoolClientId'].OutputValue" \
+            --output text)
+
+          BUCKET=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='FrontendBucketName'].OutputValue" \
+            --output text)
+
+          echo "VITE_API_BASE_URL=$API_URL" > .env.production
+          echo "VITE_AWS_REGION=ap-south-1" >> .env.production
+          echo "VITE_COGNITO_USER_POOL_ID=$USER_POOL" >> .env.production
+          echo "VITE_COGNITO_CLIENT_ID=$CLIENT_ID" >> .env.production
+
+          npm run build
+
+          aws s3 sync dist/ "s3://$BUCKET/" --delete
+
+      - name: Build and Deploy Production Frontend
+        working-directory: frontend
+        run: |
+          API_URL=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-prod \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiBaseUrl'].OutputValue" \
+            --output text)
+
+          USER_POOL=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-prod \
+            --query "Stacks[0].Outputs[?OutputKey=='UserPoolId'].OutputValue" \
+            --output text)
+
+          CLIENT_ID=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-prod \
+            --query "Stacks[0].Outputs[?OutputKey=='UserPoolClientId'].OutputValue" \
+            --output text)
+
+          BUCKET=$(aws cloudformation describe-stacks \
+            --stack-name campuspulse-prod \
+            --query "Stacks[0].Outputs[?OutputKey=='FrontendBucketName'].OutputValue" \
+            --output text)
+
+          echo "VITE_API_BASE_URL=$API_URL" > .env.production
+          echo "VITE_AWS_REGION=ap-south-1" >> .env.production
+          echo "VITE_COGNITO_USER_POOL_ID=$USER_POOL" >> .env.production
+          echo "VITE_COGNITO_CLIENT_ID=$CLIENT_ID" >> .env.production
+
+          npm run build
+
+          aws s3 sync dist/ "s3://$BUCKET/" --delete
