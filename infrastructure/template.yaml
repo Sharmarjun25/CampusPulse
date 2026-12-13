@@ -40,11 +40,11 @@ Globals:
       Variables:
         FEEDBACK_TABLE: !Ref FeedbackTable
         # prod only accepts calls from its own website; dev stays open for local development
-        ALLOWED_ORIGIN: !If [IsProd, !GetAtt FrontendBucket.WebsiteURL, "*"]
+        ALLOWED_ORIGIN: !If [IsProd, !Sub "https://${FrontendBucket.RegionalDomainName}", "*"]
         ENVIRONMENT: !Ref Environment
         # Release marker. Lambda only publishes a new version when the function really changes,
         # so bumping this value (or any backend code) triggers a new version and a canary release.
-        RELEASE_VERSION: "1.1.0"
+        RELEASE_VERSION: "1.2.0"
     Tags:
       Project: CampusPulse
       Environment: !Ref Environment
@@ -243,7 +243,7 @@ Resources:
       Cors:
         AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
         AllowHeaders: "'Content-Type,Authorization'"
-        AllowOrigin: !If [IsProd, !Sub "'${FrontendBucket.WebsiteURL}'", "'*'"]
+        AllowOrigin: !If [IsProd, !Sub "'https://${FrontendBucket.RegionalDomainName}'", "'*'"]
       MethodSettings:
         - ResourcePath: '/*'
           HttpMethod: '*'
@@ -739,7 +739,7 @@ Resources:
         }
 
   # ============================================================================
-  # 8. S3 STATIC WEBSITE HOSTING FOR REACT FRONTEND (HTTP)
+  # 8. S3 BUCKET FOR THE REACT FRONTEND (PUBLIC READ, HTTPS ONLY - no CloudFront available)
   # ============================================================================
   FrontendBucket:
     Type: AWS::S3::Bucket
@@ -749,9 +749,6 @@ Resources:
         ServerSideEncryptionConfiguration:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
-      WebsiteConfiguration:
-        IndexDocument: index.html
-        ErrorDocument: index.html
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: false
@@ -776,6 +773,17 @@ Resources:
             Principal: "*"
             Action: s3:GetObject
             Resource: !Sub "${FrontendBucket.Arn}/*"
+          # Refuse every request that is not encrypted in transit (HTTP).
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt FrontendBucket.Arn
+              - !Sub "${FrontendBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
 
 Outputs:
   ApiBaseUrl:
@@ -790,9 +798,9 @@ Outputs:
   FrontendBucketName:
     Description: S3 bucket for React dist/
     Value: !Ref FrontendBucket
-  FrontendWebsiteUrl:
-    Description: S3 Static Website URL (HTTP)
-    Value: !GetAtt FrontendBucket.WebsiteURL
+  FrontendHttpsUrl:
+    Description: Open this URL for the website (HTTPS, served by the S3 REST endpoint)
+    Value: !Sub "https://${FrontendBucket.RegionalDomainName}/index.html"
   AlertsTopicArn:
     Description: SNS Topic ARN for deployment & alarm notifications
     Value: !Ref AlertsTopic
