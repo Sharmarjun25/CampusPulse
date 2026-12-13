@@ -1,12 +1,31 @@
 AWSTemplateFormatVersion: '2010-09-09'
 
-Description: CampusPulse CI/CD Pipeline without CodeBuild
+Description: CampusPulse CI/CD pipeline (S3 source -> deploy dev -> manual approval -> deploy prod with CodeDeploy canary). Build and tests run in GitHub Actions, so no CodeBuild.
+
+Parameters:
+  AlertEmail:
+    Type: String
+    Default: ""
+    AllowedPattern: '^$|^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    ConstraintDescription: Must be empty or a valid email address
+    Description: >
+      Email that receives the production approval request and, through the deployed
+      stacks, all alarm / rollback / canary notifications. Enter it when you create or
+      update this stack (it is not stored in Git). Leave empty for no emails.
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
 
 Resources:
 
   PipelineArtifactBucket:
     Type: AWS::S3::Bucket
     Properties:
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: CloudFormation }
       BucketName: !Sub campuspulse-pipeline-artifacts-${AWS::AccountId}-${AWS::Region}
       VersioningConfiguration:
         Status: Enabled
@@ -40,6 +59,11 @@ Resources:
   CloudFormationExecutionRole:
     Type: AWS::IAM::Role
     Properties:
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: CloudFormation }
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -62,6 +86,7 @@ Resources:
                   - lambda:*
                   - logs:*
                   - sns:*
+                  - events:*
                   - s3:*
                   - xray:PutTelemetryRecords
                   - xray:PutTraceSegments
@@ -108,9 +133,32 @@ Resources:
                   - cloudformation:CreateChangeSet
                 Resource: !Sub 'arn:aws:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31'
 
+  ApprovalTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: CampusPulse-Pipeline-Approvals
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: CloudFormation }
+
+  ApprovalEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref ApprovalTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
   CodePipelineRole:
     Type: AWS::IAM::Role
     Properties:
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: CloudFormation }
       AssumeRolePolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -153,6 +201,11 @@ Resources:
 
               - Effect: Allow
                 Action:
+                  - sns:Publish
+                Resource: !Ref ApprovalTopic
+
+              - Effect: Allow
+                Action:
                   - iam:PassRole
                 Resource: !GetAtt CloudFormationExecutionRole.Arn
                 Condition:
@@ -164,6 +217,11 @@ Resources:
     DependsOn:
       - PipelineArtifactBucketPolicy
     Properties:
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: CloudFormation }
       Name: CampusPulse-CICD-Pipeline
       RoleArn: !GetAtt CodePipelineRole.Arn
 
@@ -205,7 +263,7 @@ Resources:
                 StackName: campuspulse-dev
                 TemplatePath: SourceOutput::packaged.yaml
                 Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM,CAPABILITY_AUTO_EXPAND
-                ParameterOverrides: '{"Environment":"dev"}'
+                ParameterOverrides: !Sub '{"Environment":"dev","AlertEmail":"${AlertEmail}"}'
                 RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
         - Name: ProductionApproval
@@ -218,7 +276,8 @@ Resources:
                 Provider: Manual
                 Version: '1'
               Configuration:
-                CustomData: Approve deployment to the CampusPulse production environment.
+                NotificationArn: !Ref ApprovalTopic
+                CustomData: Review the dev deployment, then approve to start the production canary release (Canary10Percent5Minutes).
 
         - Name: DeployProd
           Actions:
@@ -236,7 +295,7 @@ Resources:
                 StackName: campuspulse-prod
                 TemplatePath: SourceOutput::packaged.yaml
                 Capabilities: CAPABILITY_IAM,CAPABILITY_NAMED_IAM,CAPABILITY_AUTO_EXPAND
-                ParameterOverrides: '{"Environment":"prod"}'
+                ParameterOverrides: !Sub '{"Environment":"prod","AlertEmail":"${AlertEmail}"}'
                 RoleArn: !GetAtt CloudFormationExecutionRole.Arn
 
 Outputs:
@@ -252,3 +311,7 @@ Outputs:
   CloudFormationExecutionRoleArn:
     Description: CloudFormation deployment role
     Value: !GetAtt CloudFormationExecutionRole.Arn
+
+  ApprovalTopicArn:
+    Description: SNS topic that e-mails the production approval request
+    Value: !Ref ApprovalTopic

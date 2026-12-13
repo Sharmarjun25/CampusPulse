@@ -1,9 +1,10 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  CampusPulse - Serverless Student Feedback & Analytics Platform
-  with API Gateway, Lambda (Node.js 22.x), DynamoDB, Cognito, S3 Static Website Hosting,
-  CodeDeploy Canary10Percent5Minutes, CloudWatch Alarms/Dashboard, and SNS.
+  CampusPulse - Serverless Student Feedback & Analytics Platform (UC06).
+  API Gateway + Lambda (Node.js 22.x) + DynamoDB + Cognito, deployed with
+  CodeDeploy Canary10Percent5Minutes (prod), CloudWatch alarms/dashboard,
+  SNS + EventBridge notifications and an S3 static website.
 
 Parameters:
   Environment:
@@ -17,7 +18,12 @@ Parameters:
   AlertEmail:
     Type: String
     Default: ""
-    Description: Optional email address for SNS operational & rollback alerts
+    AllowedPattern: '^$|^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    ConstraintDescription: Must be empty or a valid email address
+    Description: >
+      Email that receives alarm, rollback and deployment notifications through SNS.
+      Leave empty for no subscription (then NO emails are sent).
+      The recipient must click "Confirm subscription" in the first email AWS sends.
 
 Conditions:
   IsProd: !Equals [!Ref Environment, prod]
@@ -33,8 +39,15 @@ Globals:
     Environment:
       Variables:
         FEEDBACK_TABLE: !Ref FeedbackTable
-        ALLOWED_ORIGIN: "*"
+        # prod only accepts calls from its own website; dev stays open for local development
+        ALLOWED_ORIGIN: !If [IsProd, !GetAtt FrontendBucket.WebsiteURL, "*"]
         ENVIRONMENT: !Ref Environment
+    Tags:
+      Project: CampusPulse
+      Environment: !Ref Environment
+      UseCase: UC06-Serverless-Canary
+      Course: IT317E-DevOps
+      ManagedBy: SAM-CloudFormation
 
 Resources:
   # ============================================================================
@@ -77,6 +90,12 @@ Resources:
               KeyType: RANGE
           Projection:
             ProjectionType: ALL
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: Environment, Value: !Ref Environment }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: SAM-CloudFormation }
 
   # ============================================================================
   # 2. COGNITO USER POOL & ADMIN GROUP
@@ -96,6 +115,12 @@ Resources:
           RequireLowercase: true
           RequireNumbers: true
           RequireSymbols: false
+      UserPoolTags:
+        Project: CampusPulse
+        Environment: !Ref Environment
+        UseCase: UC06-Serverless-Canary
+        Course: IT317E-DevOps
+        ManagedBy: SAM-CloudFormation
 
   AdminUserPoolClient:
     Type: AWS::Cognito::UserPoolClient
@@ -116,13 +141,20 @@ Resources:
       UserPoolId: !Ref AdminUserPool
 
   # ============================================================================
-  # 3. SNS TOPIC FOR DEPLOYMENT & ALARM NOTIFICATIONS
+  # 3. SNS TOPIC (ALARMS + CODEDEPLOY EVENTS) AND EMAIL SUBSCRIPTION
   # ============================================================================
   AlertsTopic:
     Type: AWS::SNS::Topic
     Properties:
       TopicName: !Sub CampusPulseAlerts-${Environment}
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: Environment, Value: !Ref Environment }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: SAM-CloudFormation }
 
+  # Without this subscription nobody receives alarm / rollback emails.
   AlertsEmailSubscription:
     Type: AWS::SNS::Subscription
     Condition: HasAlertEmail
@@ -130,6 +162,72 @@ Resources:
       TopicArn: !Ref AlertsTopic
       Protocol: email
       Endpoint: !Ref AlertEmail
+
+  AlertsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref AlertsTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudWatchAlarmsToPublish
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlertsTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+          - Sid: AllowEventBridgeToPublish
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlertsTopic
+          - Sid: AllowAccountOwner
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${AWS::AccountId}:root
+            Action:
+              - sns:Publish
+              - sns:Subscribe
+              - sns:GetTopicAttributes
+              - sns:ListSubscriptionsByTopic
+            Resource: !Ref AlertsTopic
+
+  # Emails when a canary deployment starts, succeeds, fails or is rolled back.
+  # Only prod uses CodeDeploy canaries, so the rule only exists there.
+  CodeDeployStatusRule:
+    Type: AWS::Events::Rule
+    Condition: IsProd
+    Properties:
+      Name: !Sub CampusPulse-CodeDeploy-Status-${Environment}
+      Description: Sends CodeDeploy canary deployment state changes to the CampusPulse SNS topic
+      State: ENABLED
+      EventPattern:
+        source:
+          - aws.codedeploy
+        detail-type:
+          - CodeDeploy Deployment State-change Notification
+        detail:
+          state:
+            - START
+            - SUCCESS
+            - FAILURE
+            - STOP
+      Targets:
+        - Id: CampusPulseAlertsTopic
+          Arn: !Ref AlertsTopic
+          InputTransformer:
+            InputPathsMap:
+              state: $.detail.state
+              application: $.detail.application
+              group: $.detail.deploymentGroup
+              deploymentId: $.detail.deploymentId
+            InputTemplate: '"CampusPulse CodeDeploy deployment <state> | application: <application> | group: <group> | id: <deploymentId>"'
+
 
   # ============================================================================
   # 4. API GATEWAY REST API
@@ -142,14 +240,27 @@ Resources:
       Cors:
         AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
         AllowHeaders: "'Content-Type,Authorization'"
-        AllowOrigin: "'*'"
+        AllowOrigin: !If [IsProd, !Sub "'${FrontendBucket.WebsiteURL}'", "'*'"]
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingRateLimit: 50
+          ThrottlingBurstLimit: 100
       Auth:
         Authorizers:
           CognitoAuthorizer:
             UserPoolArn: !GetAtt AdminUserPool.Arn
+      Tags:
+        Project: CampusPulse
+        Environment: !Ref Environment
+        UseCase: UC06-Serverless-Canary
+        Course: IT317E-DevOps
+        ManagedBy: SAM-CloudFormation
+
 
   # ============================================================================
-  # 5. LAMBDA FUNCTIONS WITH CANARY10PERCENT5MINUTES & ROLLBACK ALARMS
+  # 5. LAMBDA FUNCTIONS - ALIAS "live" + CODEDEPLOY CANARY10PERCENT5MINUTES (PROD)
+  #    Two alarms guard every canary: one on the alias, one on the NEW version only.
   # ============================================================================
   CreateFeedbackFunction:
     Type: AWS::Serverless::Function
@@ -163,6 +274,7 @@ Resources:
         Type: Canary10Percent5Minutes
         Alarms:
           - !Ref CreateFeedbackErrorAlarm
+          - !Ref CreateFeedbackNewVersionErrorAlarm
       Policies:
         - DynamoDBWritePolicy:
             TableName: !Ref FeedbackTable
@@ -186,6 +298,7 @@ Resources:
         Type: Canary10Percent5Minutes
         Alarms:
           - !Ref GetFeedbackErrorAlarm
+          - !Ref GetFeedbackNewVersionErrorAlarm
       Policies:
         - DynamoDBReadPolicy:
             TableName: !Ref FeedbackTable
@@ -219,6 +332,7 @@ Resources:
         Type: Canary10Percent5Minutes
         Alarms:
           - !Ref UpdateFeedbackErrorAlarm
+          - !Ref UpdateFeedbackNewVersionErrorAlarm
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref FeedbackTable
@@ -244,6 +358,7 @@ Resources:
         Type: Canary10Percent5Minutes
         Alarms:
           - !Ref DeleteFeedbackErrorAlarm
+          - !Ref DeleteFeedbackNewVersionErrorAlarm
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref FeedbackTable
@@ -269,6 +384,7 @@ Resources:
         Type: Canary10Percent5Minutes
         Alarms:
           - !Ref GetAnalyticsErrorAlarm
+          - !Ref GetAnalyticsNewVersionErrorAlarm
       Policies:
         - DynamoDBReadPolicy:
             TableName: !Ref FeedbackTable
@@ -283,17 +399,45 @@ Resources:
               Authorizer: CognitoAuthorizer
 
   # ============================================================================
-  # 6. CLOUDWATCH ALARMS (CONNECTED TO CODEDEPLOY & SNS)
+  # 6. CLOUDWATCH ALARMS (CODEDEPLOY ROLLBACK TRIGGERS + SNS NOTIFICATIONS)
+  #    *ErrorAlarm        -> errors served through the "live" alias (old + new version)
+  #    *NewVersionErrorAlarm -> errors of the NEWEST version only (the canary)
   # ============================================================================
   CreateFeedbackErrorAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub CampusPulse-CreateFeedback-Errors-${Environment}
+      AlarmDescription: Errors on the live alias of CreateFeedback
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
         - Name: FunctionName
           Value: !Ref CreateFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${CreateFeedbackFunction}:live
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  CreateFeedbackNewVersionErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-CreateFeedback-NewVersionErrors-${Environment}
+      AlarmDescription: Errors of the newest CreateFeedback version (canary) - triggers CodeDeploy rollback
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref CreateFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${CreateFeedbackFunction}:live
+        - Name: ExecutedVersion
+          Value: !GetAtt CreateFeedbackFunction.Version.Version
       Statistic: Sum
       Period: 60
       EvaluationPeriods: 1
@@ -307,11 +451,37 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub CampusPulse-GetFeedback-Errors-${Environment}
+      AlarmDescription: Errors on the live alias of GetFeedback
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
         - Name: FunctionName
           Value: !Ref GetFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${GetFeedbackFunction}:live
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  GetFeedbackNewVersionErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-GetFeedback-NewVersionErrors-${Environment}
+      AlarmDescription: Errors of the newest GetFeedback version (canary) - triggers CodeDeploy rollback
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GetFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${GetFeedbackFunction}:live
+        - Name: ExecutedVersion
+          Value: !GetAtt GetFeedbackFunction.Version.Version
       Statistic: Sum
       Period: 60
       EvaluationPeriods: 1
@@ -325,11 +495,37 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub CampusPulse-UpdateFeedback-Errors-${Environment}
+      AlarmDescription: Errors on the live alias of UpdateFeedback
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
         - Name: FunctionName
           Value: !Ref UpdateFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${UpdateFeedbackFunction}:live
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  UpdateFeedbackNewVersionErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-UpdateFeedback-NewVersionErrors-${Environment}
+      AlarmDescription: Errors of the newest UpdateFeedback version (canary) - triggers CodeDeploy rollback
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref UpdateFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${UpdateFeedbackFunction}:live
+        - Name: ExecutedVersion
+          Value: !GetAtt UpdateFeedbackFunction.Version.Version
       Statistic: Sum
       Period: 60
       EvaluationPeriods: 1
@@ -343,11 +539,37 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub CampusPulse-DeleteFeedback-Errors-${Environment}
+      AlarmDescription: Errors on the live alias of DeleteFeedback
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
         - Name: FunctionName
           Value: !Ref DeleteFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${DeleteFeedbackFunction}:live
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  DeleteFeedbackNewVersionErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-DeleteFeedback-NewVersionErrors-${Environment}
+      AlarmDescription: Errors of the newest DeleteFeedback version (canary) - triggers CodeDeploy rollback
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref DeleteFeedbackFunction
+        - Name: Resource
+          Value: !Sub ${DeleteFeedbackFunction}:live
+        - Name: ExecutedVersion
+          Value: !GetAtt DeleteFeedbackFunction.Version.Version
       Statistic: Sum
       Period: 60
       EvaluationPeriods: 1
@@ -361,11 +583,37 @@ Resources:
     Type: AWS::CloudWatch::Alarm
     Properties:
       AlarmName: !Sub CampusPulse-GetAnalytics-Errors-${Environment}
+      AlarmDescription: Errors on the live alias of GetAnalytics
       Namespace: AWS/Lambda
       MetricName: Errors
       Dimensions:
         - Name: FunctionName
           Value: !Ref GetAnalyticsFunction
+        - Name: Resource
+          Value: !Sub ${GetAnalyticsFunction}:live
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertsTopic
+
+  GetAnalyticsNewVersionErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub CampusPulse-GetAnalytics-NewVersionErrors-${Environment}
+      AlarmDescription: Errors of the newest GetAnalytics version (canary) - triggers CodeDeploy rollback
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref GetAnalyticsFunction
+        - Name: Resource
+          Value: !Sub ${GetAnalyticsFunction}:live
+        - Name: ExecutedVersion
+          Value: !GetAtt GetAnalyticsFunction.Version.Version
       Statistic: Sum
       Period: 60
       EvaluationPeriods: 1
@@ -404,32 +652,84 @@ Resources:
         {
           "widgets": [
             {
-              "type": "metric",
-              "x": 0, "y": 0, "width": 12, "height": 6,
+              "type": "metric", "x": 0, "y": 0, "width": 12, "height": 6,
               "properties": {
-                "title": "Lambda Invocations & Errors",
-                "region": "${AWS::Region}",
+                "title": "Lambda Invocations (all functions)",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
                 "metrics": [
                   ["AWS/Lambda", "Invocations", "FunctionName", "${CreateFeedbackFunction}"],
-                  [".", "Errors", ".", "."],
-                  [".", "Invocations", ".", "${GetFeedbackFunction}"],
-                  [".", "Errors", ".", "."],
-                  [".", "Invocations", ".", "${GetAnalyticsFunction}"],
-                  [".", "Errors", ".", "."]
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${GetFeedbackFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${UpdateFeedbackFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${DeleteFeedbackFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${GetAnalyticsFunction}"]
                 ]
               }
             },
             {
-              "type": "metric",
-              "x": 12, "y": 0, "width": 12, "height": 6,
+              "type": "metric", "x": 12, "y": 0, "width": 12, "height": 6,
               "properties": {
-                "title": "API Gateway 4XX & 5XX Errors",
-                "region": "${AWS::Region}",
+                "title": "Lambda Errors (all functions)",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
+                "metrics": [
+                  ["AWS/Lambda", "Errors", "FunctionName", "${CreateFeedbackFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${GetFeedbackFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${UpdateFeedbackFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${DeleteFeedbackFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${GetAnalyticsFunction}"]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 0, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "Canary traffic shifting - CreateFeedback invocations per version",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
+                "metrics": [
+                  [ { "expression": "SEARCH('{AWS/Lambda,ExecutedVersion,FunctionName,Resource} MetricName=\"Invocations\" FunctionName=\"${CreateFeedbackFunction}\"', 'Sum', 60)", "label": "", "id": "canary" } ]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 12, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "API Gateway requests, 4XX and 5XX",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
                 "metrics": [
                   ["AWS/ApiGateway", "Count", "ApiName", "CampusPulseApi-${Environment}"],
                   [".", "4XXError", ".", "."],
                   [".", "5XXError", ".", "."]
                 ]
+              }
+            },
+            {
+              "type": "metric", "x": 0, "y": 12, "width": 12, "height": 6,
+              "properties": {
+                "title": "API latency (ms)",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Average", "period": 60,
+                "metrics": [
+                  ["AWS/ApiGateway", "Latency", "ApiName", "CampusPulseApi-${Environment}"],
+                  [".", "IntegrationLatency", ".", "."]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 12, "y": 12, "width": 12, "height": 6,
+              "properties": {
+                "title": "DynamoDB consumed capacity and throttles",
+                "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
+                "metrics": [
+                  ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "${FeedbackTable}"],
+                  [".", "ConsumedWriteCapacityUnits", ".", "."],
+                  [".", "ReadThrottleEvents", ".", "."],
+                  [".", "WriteThrottleEvents", ".", "."]
+                ]
+              }
+            },
+            {
+              "type": "alarm", "x": 0, "y": 18, "width": 24, "height": 4,
+              "properties": {
+                "title": "Canary rollback alarms",
+                "alarms": [ "${CreateFeedbackNewVersionErrorAlarm.Arn}", "${GetFeedbackNewVersionErrorAlarm.Arn}", "${UpdateFeedbackNewVersionErrorAlarm.Arn}", "${DeleteFeedbackNewVersionErrorAlarm.Arn}", "${GetAnalyticsNewVersionErrorAlarm.Arn}", "${Api5xxErrorAlarm.Arn}" ]
               }
             }
           ]
@@ -442,6 +742,10 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub campuspulse-frontend-${Environment}-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
       WebsiteConfiguration:
         IndexDocument: index.html
         ErrorDocument: index.html
@@ -450,6 +754,12 @@ Resources:
         BlockPublicPolicy: false
         IgnorePublicAcls: true
         RestrictPublicBuckets: false
+      Tags:
+        - { Key: Project, Value: CampusPulse }
+        - { Key: Environment, Value: !Ref Environment }
+        - { Key: UseCase, Value: UC06-Serverless-Canary }
+        - { Key: Course, Value: IT317E-DevOps }
+        - { Key: ManagedBy, Value: SAM-CloudFormation }
 
   FrontendBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -483,3 +793,6 @@ Outputs:
   AlertsTopicArn:
     Description: SNS Topic ARN for deployment & alarm notifications
     Value: !Ref AlertsTopic
+  DashboardUrl:
+    Description: CloudWatch dashboard for this environment
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards:name=${CampusPulseDashboard}"
