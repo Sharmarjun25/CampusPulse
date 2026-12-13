@@ -4,14 +4,6 @@
 
 **Serverless Student Feedback & Analytics Platform with Canary Releases**
 
-![AWS](https://img.shields.io/badge/AWS-Serverless-FF9900?logo=amazonaws&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?logo=nodedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
-![SAM](https://img.shields.io/badge/IaC-AWS%20SAM%20%2B%20CloudFormation-orange)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions%20%2B%20CodePipeline-2088FF?logo=githubactions&logoColor=white)
-![Region](https://img.shields.io/badge/Region-ap--south--1-blue)
-
 
 </div>
 
@@ -668,7 +660,7 @@ aws cloudformation delete-stack --stack-name campuspulse-pipeline --region ap-so
 
 ---
 
-## 📚 Documentation Index
+##  Documentation Index
 
 - [Architecture & data-flow diagrams](docs/architecture.md)
 - [Canary deployment & evaluation demo](docs/canary-deployment.md)
@@ -680,6 +672,6 @@ aws cloudformation delete-stack --stack-name campuspulse-pipeline --region ap-so
 
 <div align="center">
 
-Made with ☁️ and ❤️ for DevOps Engineering · **CampusPulse – UC06**
+
 
 </div>
