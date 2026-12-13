@@ -151,6 +151,62 @@ Resources:
       Protocol: email
       Endpoint: !Ref AlertEmail
 
+  # Lets EventBridge publish pipeline stage results to the same topic (the approval
+  # request itself is published by the pipeline role and does not need this).
+  ApprovalTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref ApprovalTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowEventBridgeToPublish
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref ApprovalTopic
+          - Sid: AllowAccountOwner
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${AWS::AccountId}:root
+            Action:
+              - sns:Publish
+              - sns:Subscribe
+              - sns:GetTopicAttributes
+              - sns:ListSubscriptionsByTopic
+            Resource: !Ref ApprovalTopic
+
+  # One e-mail every time a pipeline stage (Source, DeployDev, ProductionApproval,
+  # DeployProd) succeeds or fails.
+  PipelineStageNotificationRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: CampusPulse-Pipeline-Stage-Status
+      Description: E-mails the result of every stage of CampusPulse-CICD-Pipeline
+      State: ENABLED
+      EventPattern:
+        source:
+          - aws.codepipeline
+        detail-type:
+          - CodePipeline Stage Execution State Change
+        detail:
+          pipeline:
+            - !Ref CampusPulsePipeline
+          state:
+            - SUCCEEDED
+            - FAILED
+      Targets:
+        - Id: PipelineNotificationsTopic
+          Arn: !Ref ApprovalTopic
+          InputTransformer:
+            InputPathsMap:
+              pipeline: $.detail.pipeline
+              stage: $.detail.stage
+              state: $.detail.state
+            InputTemplate: '"CampusPulse pipeline <pipeline>: stage <stage> <state>"'
+
   CodePipelineRole:
     Type: AWS::IAM::Role
     Properties:
