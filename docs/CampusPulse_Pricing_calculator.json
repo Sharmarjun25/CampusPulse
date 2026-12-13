@@ -1,0 +1,4929 @@
+{
+  "id": "8bd738cd-a123-4f45-95c7-947186720a87",
+  "name": "CampusPulse",
+  "createdAt": "December 13, 2026 at 22:26 (UTC+5:30)",
+  "expiresAt": "January 13, 2028 at 22:26 (UTC+5:30)",
+  "rateType": "BEFORE_DISCOUNTS",
+  "rateTimestamp": "December 13, 2026 at 22:26 (UTC+5:30)",
+  "status": "VALID",
+  "totalCostHistorical": -1.999999996345203e-10,
+  "totalCostEstimated": 0.1925085192457701,
+  "currency": "USD",
+  "exportCreatedAt": "December 13, 2026 at 22:30 (UTC+5:30)",
+  "items": [
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "SubscriptionConfirmation",
+      "location": "ap-south-1",
+      "usageId": "0124a1b7-d954-433b-bf13-d21ca9445b23",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000030156
+      },
+      "costSummary": {
+        "cost": 3.2960508e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "SubscriptionConfirmation",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000030156
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "DeleteTopic",
+      "location": "ap-south-1",
+      "usageId": "02adeb4e-5485-4937-b2d5-74d77347a123",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "DeleteTopic",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-In-Bytes",
+      "operation": "WriteBucketPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "04b16268-6827-4eb6-b0b4-6a765cbcdef6",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 6.091e-7
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-In-Bytes",
+        "operation": "WriteBucketPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 6.091e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-TimedStorage-ByteHrs",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "0affb9d2-0529-49ff-a788-a58daba48c28",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB-Mo",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-TimedStorage-ByteHrs",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB-Month",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.0000028893,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "0ccbb2cb-ffab-45ae-84bc-9920f9d89c06",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.0002416,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-VendedLog-Bytes",
+      "operation": "PutLogEvents",
+      "location": "ap-south-1",
+      "usageId": "0cd47b47-72d9-485c-a5d3-d39904837b22",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000033456
+      },
+      "costSummary": {
+        "cost": 0.000002241552,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-VendedLog-Bytes",
+        "operation": "PutLogEvents",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000033456
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "HeadObject",
+      "location": "ap-south-1",
+      "usageId": "0d2d7f39-c95a-4e22-b225-6605a2462f21",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.00000188
+      },
+      "costSummary": {
+        "cost": 2.05484e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "HeadObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.00000188
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListTopics",
+      "location": "ap-south-1",
+      "usageId": "0d37e894-0aaf-498c-8b64-adb761ecd974",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListTopics",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "WriteBucketServerSideEncryption",
+      "location": "ap-south-1",
+      "usageId": "0edc1e91-021c-41db-9cc7-50749a050606",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 0.000015,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "WriteBucketServerSideEncryption",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0.000015,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonDynamoDB",
+      "usageType": "APS3-WriteRequestUnits",
+      "operation": "PayPerRequestThroughput",
+      "location": "ap-south-1",
+      "usageId": "13d3d231-24d2-412e-afee-d63162900355",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "WriteRequestUnits",
+        "amount": 6
+      },
+      "costSummary": {
+        "cost": 0.00000426,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonDynamoDB",
+        "usageType": "APS3-WriteRequestUnits",
+        "operation": "PayPerRequestThroughput",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "WriteRequestUnits",
+          "amount": 6
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadAccelerate",
+      "location": "ap-south-1",
+      "usageId": "144d8b30-dbc7-42fd-8b9d-a8913dfb6874",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadAccelerate",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListSubscriptionsByTopic",
+      "location": "ap-south-1",
+      "usageId": "16baf23b-e21b-4b2a-b156-2280b13c806d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 10
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListSubscriptionsByTopic",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 10
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "USW2-Requests-Tier1",
+      "operation": "",
+      "location": "us-west-2",
+      "usageId": "1ab32c9f-7291-4556-8733-17149ae79e9a",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "USW2-Requests-Tier1",
+        "operation": "",
+        "location": "us-west-2",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListLensConfigurations",
+      "location": "ap-south-1",
+      "usageId": "1bfd3571-977e-4140-8b96-afe48d2208e6",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListLensConfigurations",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListAllMyBuckets",
+      "location": "ap-south-1",
+      "usageId": "1c78a217-9c1f-4171-b385-20991f9dd6db",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 0.000015,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListAllMyBuckets",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0.000015,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-TimedStorage-ByteHrs",
+      "operation": "HourlyStorageMetering",
+      "location": "ap-south-1",
+      "usageId": "1f150aeb-446a-43ef-aca6-85ce6c3e2f40",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB-Mo",
+        "amount": 1.473e-7
+      },
+      "costSummary": {
+        "cost": 4.419e-9,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-TimedStorage-ByteHrs",
+        "operation": "HourlyStorageMetering",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB-Month",
+          "amount": 1.473e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListTagsForResource",
+      "location": "ap-south-1",
+      "usageId": "1f262ab9-e2cb-4131-b04d-3f255c1628d4",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListTagsForResource",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadACL",
+      "location": "ap-south-1",
+      "usageId": "2222327e-e0fd-48c1-82ad-70b238406817",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 4e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadACL",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 4e-7,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "GetBucketMetadataConfig",
+      "location": "ap-south-1",
+      "usageId": "2369d925-36be-446b-9586-3a158c8cb3c1",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "GetBucketMetadataConfig",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadBucketPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "28638128-7c7c-44c6-9827-15e233ffc630",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000042692
+      },
+      "costSummary": {
+        "cost": 4.6662356e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadBucketPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000042692
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "APS3-Requests",
+      "operation": "ListKeys",
+      "location": "ap-south-1",
+      "usageId": "2915deff-ee53-472e-9375-68ee58a50f9f",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.0004,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "APS3-Requests",
+        "operation": "ListKeys",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.0004,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadVersioningProps",
+      "location": "ap-south-1",
+      "usageId": "2a0f3033-5b79-45a1-b0a7-82adbdde1881",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 26
+      },
+      "costSummary": {
+        "cost": 0.0000104,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadVersioningProps",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 26
+        },
+        "costSummary": {
+          "cost": 0.0000104,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "USE1-Requests",
+      "operation": "",
+      "location": "us-east-1",
+      "usageId": "2b96039d-abc5-4ea2-af57-3c33a17b5f61",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "USE1-Requests",
+        "operation": "",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.0008,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadVersioningProps",
+      "location": "ap-south-1",
+      "usageId": "304d64eb-6859-4122-a381-46940f2d3d4e",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 4.5e-7
+      },
+      "costSummary": {
+        "cost": 4.9185e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadVersioningProps",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 4.5e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "PutObject",
+      "location": "ap-south-1",
+      "usageId": "309e176b-5604-4b7a-8785-5e794391945b",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 26
+      },
+      "costSummary": {
+        "cost": 0.00013,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "PutObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 26
+        },
+        "costSummary": {
+          "cost": 0.00013,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "CopyObject",
+      "location": "ap-south-1",
+      "usageId": "31a317dd-d0e6-408b-ab0b-7453a144f728",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 4
+      },
+      "costSummary": {
+        "cost": 0.00002,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "CopyObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 4
+        },
+        "costSummary": {
+          "cost": 0.00002,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "ListDirectoryAccessPoints",
+      "location": "us-east-1",
+      "usageId": "34908309-f959-4061-a402-4bcd6d9d954e",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "ListDirectoryAccessPoints",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "GetObject",
+      "location": "ap-south-1",
+      "usageId": "361fdaf0-a2a1-4bbb-b2f0-1811675af8b3",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 32
+      },
+      "costSummary": {
+        "cost": 0.0000128,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "GetObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 32
+        },
+        "costSummary": {
+          "cost": 0.0000128,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "ap-south-1-KMS-Requests",
+      "operation": "ListAliases",
+      "location": "ap-south-1",
+      "usageId": "38478e78-1d43-4850-92fd-bdbe456646d1",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.000003,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "ap-south-1-KMS-Requests",
+        "operation": "ListAliases",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "HeadObject",
+      "location": "ap-south-1",
+      "usageId": "392c397f-4963-4a32-82d0-1553d4a1baee",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 57
+      },
+      "costSummary": {
+        "cost": 0.0000228,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "HeadObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 57
+        },
+        "costSummary": {
+          "cost": 0.0000228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ListBucketTags",
+      "location": "ap-south-1",
+      "usageId": "3a6ce7e2-0084-45f7-ae4d-d61b25e4e5bd",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ListBucketTags",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadLocation",
+      "location": "ap-south-1",
+      "usageId": "3a84cf29-fac6-4489-a581-34a3433bb9a4",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 8e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadLocation",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 8e-7,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSLambda",
+      "usageType": "APS3-Request",
+      "operation": "Invoke",
+      "location": "ap-south-1",
+      "usageId": "44a32bbb-289d-46fb-8677-3686553ae12b",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Request",
+        "amount": 8
+      },
+      "costSummary": {
+        "cost": 0.0000016,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSLambda",
+        "usageType": "APS3-Request",
+        "operation": "Invoke",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 8
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadBucketOwnershipControls",
+      "location": "ap-south-1",
+      "usageId": "453212cf-d457-4c29-96bd-2ddcb4f44ead",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 8.987e-7
+      },
+      "costSummary": {
+        "cost": 9.822791e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadBucketOwnershipControls",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 8.987e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSLambda",
+      "usageType": "APS3-Lambda-GB-Second",
+      "operation": "Invoke",
+      "location": "ap-south-1",
+      "usageId": "4666090a-345d-4975-b587-364020b07c0c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Lambda-GB-Second",
+        "amount": 0.855
+      },
+      "costSummary": {
+        "cost": 0.0000142500285,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSLambda",
+        "usageType": "APS3-Lambda-GB-Second",
+        "operation": "Invoke",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Lambda-GB-Second",
+          "amount": 0.855
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSGlue",
+      "usageType": "APS3-Catalog-Request",
+      "operation": "Request",
+      "location": "ap-south-1",
+      "usageId": "4869f62b-cf43-45fa-b9c0-adb99800a3ff",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Request",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0.000005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSGlue",
+        "usageType": "APS3-Catalog-Request",
+        "operation": "Request",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListBucketVersions",
+      "location": "ap-south-1",
+      "usageId": "48b827b6-fbaa-42ad-b843-29b9269dec1f",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 11
+      },
+      "costSummary": {
+        "cost": 0.000055,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListBucketVersions",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 11
+        },
+        "costSummary": {
+          "cost": 0.000055,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "GetTopicAttributes",
+      "location": "ap-south-1",
+      "usageId": "4a1c24a4-c2d7-421d-a8eb-7da00734a936",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 13
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "GetTopicAttributes",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 13
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "USW2-USE1-AWS-Out-Bytes",
+      "operation": "ListMRAPs",
+      "location": "us-west-2",
+      "usageId": "4c786d64-93b0-47fe-b51e-f28c0233da2c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 1.6e-7
+      },
+      "costSummary": {
+        "cost": 3.2e-9,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "USW2-USE1-AWS-Out-Bytes",
+        "operation": "ListMRAPs",
+        "location": "us-west-2",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 1.6e-7
+        },
+        "costSummary": {
+          "cost": 3.2e-9,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "WebsiteGetObject",
+      "location": "ap-south-1",
+      "usageId": "501e8344-299b-4301-a012-d1f504c1200e",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 19
+      },
+      "costSummary": {
+        "cost": 0.0000076,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "WebsiteGetObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 19
+        },
+        "costSummary": {
+          "cost": 0.0000076,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "Subscribe",
+      "location": "ap-south-1",
+      "usageId": "50c4dd13-250a-449b-969e-74a0ada2a011",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "Subscribe",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSDataTransfer",
+      "usageType": "USW2-USE1-AWS-Out-Bytes",
+      "operation": "",
+      "location": "us-west-2",
+      "usageId": "512995b7-7f60-4f4d-9977-f7964cca35a0",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSDataTransfer",
+        "usageType": "USW2-USE1-AWS-Out-Bytes",
+        "operation": "",
+        "location": "us-west-2",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -3.2e-9,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadACL",
+      "location": "ap-south-1",
+      "usageId": "512ca834-3879-415d-8a9b-520d03f66bc3",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 4.47e-7
+      },
+      "costSummary": {
+        "cost": 4.88571e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadACL",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 4.47e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSCodePipeline",
+      "usageType": "APS3-actionExecutionMinute",
+      "operation": "APS3-actionExecutionMinute",
+      "location": "ap-south-1",
+      "usageId": "53ab7cda-1801-4234-918d-40645f935ef3",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "minutes",
+        "amount": 17
+      },
+      "costSummary": {
+        "cost": 0.034,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSCodePipeline",
+        "usageType": "APS3-actionExecutionMinute",
+        "operation": "APS3-actionExecutionMinute",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Minutes",
+          "amount": 17
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "GetBucketAntuConfiguration",
+      "location": "ap-south-1",
+      "usageId": "53e37f79-efc7-4c8c-a86a-891b193c8f91",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "GetBucketAntuConfiguration",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadAccountPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "546d3873-703c-436b-8d2d-5033d5503c27",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000040056
+      },
+      "costSummary": {
+        "cost": 4.3781208e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadAccountPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000040056
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "WriteBucketPolicy",
+      "location": "ap-south-1",
+      "usageId": "55d1fd62-b798-4e37-ba03-03900dcc48c1",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 6
+      },
+      "costSummary": {
+        "cost": 0.00003,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "WriteBucketPolicy",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 6
+        },
+        "costSummary": {
+          "cost": 0.00003,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSGlue",
+      "usageType": "USE1-Catalog-Request",
+      "operation": "Request",
+      "location": "us-east-1",
+      "usageId": "58b17d23-b6d0-40f9-8b2c-a309edee2dbb",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Request",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0.000005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSGlue",
+        "usageType": "USE1-Catalog-Request",
+        "operation": "Request",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketMetrics",
+      "location": "ap-south-1",
+      "usageId": "58d09b7a-76d7-4d21-8a92-8b8e2334202d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketMetrics",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "ListAllMyBuckets",
+      "location": "us-east-1",
+      "usageId": "5b4109e5-9657-418c-a689-df80149d14f8",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0.000025,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "ListAllMyBuckets",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0.000025,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "WebsiteGetObject",
+      "location": "ap-south-1",
+      "usageId": "5ba1ede7-da55-4d4c-8bb6-fbf6caa1fdd3",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0044419199
+      },
+      "costSummary": {
+        "cost": 0.00048550184507,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "WebsiteGetObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0044419199
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "USE1-Requests",
+      "operation": "ListKeys",
+      "location": "us-east-1",
+      "usageId": "62ca2ecd-232a-444a-a96f-add37bfe19e2",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.0004,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "USE1-Requests",
+        "operation": "ListKeys",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.0004,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketAbac",
+      "location": "ap-south-1",
+      "usageId": "636d5f4b-b05a-4cbd-b76d-79e2b06bc09d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketAbac",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "ListStorageLensGroups",
+      "location": "us-east-1",
+      "usageId": "64a3ef1b-7276-49c3-848a-2f0b2da64906",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "ListStorageLensGroups",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListAllMyDirectoryBuckets",
+      "location": "ap-south-1",
+      "usageId": "688a7811-eb33-4cdc-a59f-b45a453fc65c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListAllMyDirectoryBuckets",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-USE1-AWS-In-Bytes",
+      "operation": "PutObject",
+      "location": "us-east-1",
+      "usageId": "68d9a0bd-b5f8-4dc7-aff0-3c28a6cb6cbd",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0017898883
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-USE1-AWS-In-Bytes",
+        "operation": "PutObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0017898883
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSSecretsManager",
+      "usageType": "USE1-AWSSecretsManagerAPIRequest",
+      "operation": "ListSecrets",
+      "location": "us-east-1",
+      "usageId": "693dafdb-00fb-4915-8b59-8311100dc5f0",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "API Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSSecretsManager",
+        "usageType": "USE1-AWSSecretsManagerAPIRequest",
+        "operation": "ListSecrets",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "API Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-CW:Requests",
+      "operation": "DeleteDashboards",
+      "location": "ap-south-1",
+      "usageId": "6dd836e8-d8f2-4976-8484-7bc811c0d481",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-CW:Requests",
+        "operation": "DeleteDashboards",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketOwnershipControls",
+      "location": "ap-south-1",
+      "usageId": "719c9c1d-884b-4f30-8ca1-6d236d39426d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 23
+      },
+      "costSummary": {
+        "cost": 0.0000092,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketOwnershipControls",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 23
+        },
+        "costSummary": {
+          "cost": 0.0000092,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "CreateBucket",
+      "location": "ap-south-1",
+      "usageId": "77c92dab-81fa-4907-87a7-a7ec5ef02841",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 9
+      },
+      "costSummary": {
+        "cost": 0.000045,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "CreateBucket",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 9
+        },
+        "costSummary": {
+          "cost": 0.000045,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSDataTransfer",
+      "usageType": "APS3-USE1-AWS-Out-Bytes",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "78107704-9eb2-4468-b078-b0715b4bdcee",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSDataTransfer",
+        "usageType": "APS3-USE1-AWS-Out-Bytes",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -4.82e-8,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "793b74fe-9de2-4bcb-9348-5f0f8d3e8efb",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 32
+      },
+      "costSummary": {
+        "cost": 0.0000128,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 32
+        },
+        "costSummary": {
+          "cost": 0.0000128,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-CW:Requests",
+      "operation": "PutDashboard",
+      "location": "ap-south-1",
+      "usageId": "7a75def2-46af-4477-a7b5-a79474ab9ddf",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 0.00003,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-CW:Requests",
+        "operation": "PutDashboard",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "UploadPart",
+      "location": "ap-south-1",
+      "usageId": "7a83b7bb-35e1-4d4f-955f-ac5d5f5bf7c0",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.000005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "UploadPart",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0.000005,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonDynamoDB",
+      "usageType": "APS3-ReadRequestUnits",
+      "operation": "PayPerRequestThroughput",
+      "location": "ap-south-1",
+      "usageId": "7c780a0d-8baa-4939-ba94-0513dd9d199e",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "ReadRequestUnits",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 4.275e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonDynamoDB",
+        "usageType": "APS3-ReadRequestUnits",
+        "operation": "PayPerRequestThroughput",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "ReadRequestUnits",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "Requests-Tier1",
+      "operation": "ListTopics",
+      "location": "us-east-1",
+      "usageId": "7d5cb971-045c-4cb1-a6c4-3145e912935b",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "Requests-Tier1",
+        "operation": "ListTopics",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "CompleteMultipartUpload",
+      "location": "ap-south-1",
+      "usageId": "7e2b655a-3010-416a-b91e-db1748fe144a",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.000005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "CompleteMultipartUpload",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0.000005,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-TimedStorage-ByteHrs",
+      "operation": "StandardStorage",
+      "location": "ap-south-1",
+      "usageId": "7f66ab36-c519-4a6f-b790-dfc5eefd60ca",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB-Mo",
+        "amount": 0.00011557
+      },
+      "costSummary": {
+        "cost": 0.00000288925,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-TimedStorage-ByteHrs",
+        "operation": "StandardStorage",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB-Month",
+          "amount": 0.00011557
+        },
+        "costSummary": {
+          "cost": 0.0000028892,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "InitiateMultipartUpload",
+      "location": "ap-south-1",
+      "usageId": "7f9ebb02-2e79-4289-8080-a3c38b7cc610",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.000005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "InitiateMultipartUpload",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0.000005,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ListAllMyBuckets",
+      "location": "ap-south-1",
+      "usageId": "822352f1-05c7-4fba-bc9e-9dea7a93d369",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 8.177e-7
+      },
+      "costSummary": {
+        "cost": 8.937461e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ListAllMyBuckets",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 8.177e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "ap-south-1-KMS-Requests",
+      "operation": "GenerateDataKey",
+      "location": "ap-south-1",
+      "usageId": "8672b3f9-6e04-4287-9903-bc43c37b4802",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0.000015,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "ap-south-1-KMS-Requests",
+        "operation": "GenerateDataKey",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketIntelligentTiering",
+      "location": "ap-south-1",
+      "usageId": "86c26fff-f839-4393-b0ca-6637f06ece58",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketIntelligentTiering",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketServerSideEncryption",
+      "location": "ap-south-1",
+      "usageId": "890f0d86-f81f-4f4e-b136-278c616462ed",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 31
+      },
+      "costSummary": {
+        "cost": 0.0000124,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketServerSideEncryption",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 31
+        },
+        "costSummary": {
+          "cost": 0.0000124,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "us-east-1-KMS-Requests",
+      "operation": "ListAliases",
+      "location": "us-east-1",
+      "usageId": "89db9a7d-ded6-4a67-97e1-55fdf1bc75b8",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.000003,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "us-east-1-KMS-Requests",
+        "operation": "ListAliases",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "904fb3c2-38df-4428-bb7f-5e51becf1607",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.000505,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "GetDataProtectionPolicy",
+      "location": "ap-south-1",
+      "usageId": "914449a0-0abc-454c-816b-ec8e4f641495",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 10
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "GetDataProtectionPolicy",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 10
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "DashboardsUsageHour-Basic",
+      "operation": "DashboardHour",
+      "location": "",
+      "usageId": "92c5be77-3d49-4009-b20a-b0114752a860",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Dashboards",
+        "amount": 0.0389784654
+      },
+      "costSummary": {
+        "cost": 0.1169353962,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "DashboardsUsageHour-Basic",
+        "operation": "DashboardHour",
+        "location": "global",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Dashboards",
+          "amount": 0.0389784654
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSQueueService",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "List",
+      "location": "ap-south-1",
+      "usageId": "974483e6-ad49-48a3-bee1-503bb23f63b6",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 8e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSQueueService",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "List",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketInventory",
+      "location": "ap-south-1",
+      "usageId": "9753de0f-3159-4d0a-a840-dfd84eb33a55",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketInventory",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "APS3-Requests",
+      "operation": "ListAliases",
+      "location": "ap-south-1",
+      "usageId": "98473715-3cc2-4add-9921-7be2371afce3",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.0004,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "APS3-Requests",
+        "operation": "ListAliases",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.0004,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonApiGateway",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ApiGatewayRequest",
+      "location": "ap-south-1",
+      "usageId": "98858a77-621a-4207-9b68-7175aa895547",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000055032
+      },
+      "costSummary": {
+        "cost": 6.0149976e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonApiGateway",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ApiGatewayRequest",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000055032
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-CW:Requests",
+      "operation": "GetDashboard",
+      "location": "ap-south-1",
+      "usageId": "9895adda-bac9-43b8-856b-56c8dc11c355",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 4
+      },
+      "costSummary": {
+        "cost": 0.00004,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-CW:Requests",
+        "operation": "GetDashboard",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 4
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketReplication",
+      "location": "ap-south-1",
+      "usageId": "9c436dbc-efcc-4354-af33-e92a3de5e81c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketReplication",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListStorageLensGroups",
+      "location": "ap-south-1",
+      "usageId": "9d5ba094-4546-4b70-bb86-8c9ea6a276c8",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListStorageLensGroups",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCloudWatch",
+      "usageType": "APS3-CW:AlarmMonitorUsage",
+      "operation": "Unknown",
+      "location": "ap-south-1",
+      "usageId": "9e9049dc-2770-42a2-9da0-a41bbb615368",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Alarms",
+        "amount": 0.2342069505
+      },
+      "costSummary": {
+        "cost": 0.02342069505,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCloudWatch",
+        "usageType": "APS3-CW:AlarmMonitorUsage",
+        "operation": "Unknown",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Alarms",
+          "amount": 0.2342069505
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "DataTransfer-Out-Bytes",
+      "operation": "ListAllMyBuckets",
+      "location": "us-east-1",
+      "usageId": "a1db4a37-5d0c-4a57-8859-3dab9313ccc7",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000021659
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "DataTransfer-Out-Bytes",
+        "operation": "ListAllMyBuckets",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000021659
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketCors",
+      "location": "ap-south-1",
+      "usageId": "a25e6718-1bf3-44a0-9abf-978d6436535a",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 19
+      },
+      "costSummary": {
+        "cost": 0.0000076,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketCors",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 19
+        },
+        "costSummary": {
+          "cost": 0.0000076,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSSecretsManager",
+      "usageType": "USE1-AWSSecretsManagerAPIRequest",
+      "operation": "",
+      "location": "us-east-1",
+      "usageId": "a5592e01-f61b-445c-b1a9-0baa2983cbf7",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "API Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSSecretsManager",
+        "usageType": "USE1-AWSSecretsManagerAPIRequest",
+        "operation": "",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "API Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ListBucket",
+      "location": "ap-south-1",
+      "usageId": "a7250f58-2fb0-48da-8162-87ffd783246c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.00000508
+      },
+      "costSummary": {
+        "cost": 5.55244e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ListBucket",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.00000508
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-USE1-AWS-Out-Bytes",
+      "operation": "ListBucket",
+      "location": "ap-south-1",
+      "usageId": "ae44a402-0b45-43d5-b940-aaf31f057c49",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 5.597e-7
+      },
+      "costSummary": {
+        "cost": 4.81342e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-USE1-AWS-Out-Bytes",
+        "operation": "ListBucket",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 5.597e-7
+        },
+        "costSummary": {
+          "cost": 4.81e-8,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListDirectoryAccessPoints",
+      "location": "ap-south-1",
+      "usageId": "ae992b3b-cb65-400e-bf05-c41ea7a8d148",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListDirectoryAccessPoints",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "",
+      "location": "us-east-1",
+      "usageId": "af46799b-f387-4046-9aa0-b5b0b882d59a",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.000065,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-DeliveryAttempts-SMTP",
+      "operation": "SubscriptionConfirmation",
+      "location": "ap-south-1",
+      "usageId": "b1c1d0d0-f3cc-4a17-8584-546a6eb2baa9",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Notifications",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-DeliveryAttempts-SMTP",
+        "operation": "SubscriptionConfirmation",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Notifications",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketWebsite",
+      "location": "ap-south-1",
+      "usageId": "b1e2c013-8ba3-438b-9325-19b3bb4a182e",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 8
+      },
+      "costSummary": {
+        "cost": 0.0000032,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketWebsite",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 8
+        },
+        "costSummary": {
+          "cost": 0.0000032,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-In-Bytes",
+      "operation": "PutObject",
+      "location": "ap-south-1",
+      "usageId": "b2d5de38-7ef3-4a33-a764-d4b3ac6ae39d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0122130864
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-In-Bytes",
+        "operation": "PutObject",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0122130864
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "ListAllMyDirectoryBuckets",
+      "location": "us-east-1",
+      "usageId": "b584c627-799b-46e7-9866-f04bd16897a1",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "ListAllMyDirectoryBuckets",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadBucketCors",
+      "location": "ap-south-1",
+      "usageId": "be0e4992-8874-426e-b4d1-8d3727ece4e4",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 3.558e-7
+      },
+      "costSummary": {
+        "cost": 3.888894e-8,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadBucketCors",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 3.558e-7
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketLifecycle",
+      "location": "ap-south-1",
+      "usageId": "be6c6206-a079-49ba-8036-3494e5370007",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketLifecycle",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "ap-south-1-KMS-Requests",
+      "operation": "ListKeys",
+      "location": "ap-south-1",
+      "usageId": "c26f5492-653c-476c-bc68-bce810e40e48",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.000006,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "ap-south-1-KMS-Requests",
+        "operation": "ListKeys",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonCognito",
+      "usageType": "APS3-CognitoEssentialsMAU",
+      "operation": "CognitoEssentialsOperation",
+      "location": "ap-south-1",
+      "usageId": "c48a387f-56d9-490b-a5da-ca56ba4ae2d9",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "CognitoUserPoolsMAU",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0.015,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonCognito",
+        "usageType": "APS3-CognitoEssentialsMAU",
+        "operation": "CognitoEssentialsOperation",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "CognitoUserPoolsMAU",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Global-Bucket-Hrs-FreeTier",
+      "operation": "GeneralPurposeBuckets",
+      "location": "",
+      "usageId": "c4ab9b51-f843-40eb-9315-346790813881",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Bucket-Mo",
+        "amount": 0.0094085999
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Global-Bucket-Hrs-FreeTier",
+        "operation": "GeneralPurposeBuckets",
+        "location": "global",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Bucket-Mo",
+          "amount": 0.0094085999
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadAccountPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "c62b3961-70b1-4539-87b6-a19ec8900152",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 11
+      },
+      "costSummary": {
+        "cost": 0.0000044,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadAccountPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 11
+        },
+        "costSummary": {
+          "cost": 0.0000044,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ListBucketVersions",
+      "location": "ap-south-1",
+      "usageId": "c7c90a24-305f-468b-a98b-363db182db38",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.0000129082
+      },
+      "costSummary": {
+        "cost": 0.00000141086626,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ListBucketVersions",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.0000129082
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "Requests-Tier1",
+      "operation": "ListLensConfigurations",
+      "location": "us-east-1",
+      "usageId": "c954118e-69c1-48cf-b64e-420fbe6aad5b",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "Requests-Tier1",
+        "operation": "ListLensConfigurations",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSSecretsManager",
+      "usageType": "APS3-AWSSecretsManagerAPIRequest",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "cdd9f0ce-389f-4ef1-ae8c-2769b943ff8b",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "API Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSSecretsManager",
+        "usageType": "APS3-AWSSecretsManagerAPIRequest",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "API Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "WriteBucketWebsite",
+      "location": "ap-south-1",
+      "usageId": "d20a47a8-25cc-4151-b008-821a20bd3d26",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 4
+      },
+      "costSummary": {
+        "cost": 0.00002,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "WriteBucketWebsite",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 4
+        },
+        "costSummary": {
+          "cost": 0.00002,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSQueueService",
+      "usageType": "Requests-RBP",
+      "operation": "List",
+      "location": "us-east-1",
+      "usageId": "dc4bdb45-aa54-44b5-b00a-2f16970d2f68",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 8e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSQueueService",
+        "usageType": "Requests-RBP",
+        "operation": "List",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "GetBucketDefaultStorageClass",
+      "location": "ap-south-1",
+      "usageId": "ded6e5fb-0a10-4535-b6a6-0e4d2702eba9",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "GetBucketDefaultStorageClass",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "WriteVersioningProps",
+      "location": "ap-south-1",
+      "usageId": "e00eebe9-5a76-432c-b0b4-02bdc73ebf10",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 3
+      },
+      "costSummary": {
+        "cost": 0.000015,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "WriteVersioningProps",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 3
+        },
+        "costSummary": {
+          "cost": 0.000015,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadNotificationProps",
+      "location": "ap-south-1",
+      "usageId": "e47a2b6c-ed01-4c0d-a5da-491db42bfc96",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 29
+      },
+      "costSummary": {
+        "cost": 0.0000116,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadNotificationProps",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 29
+        },
+        "costSummary": {
+          "cost": 0.0000116,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketAnalytics",
+      "location": "ap-south-1",
+      "usageId": "e541cf36-6ec9-47d1-a1f2-54a6060b789c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 18
+      },
+      "costSummary": {
+        "cost": 0.0000072,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketAnalytics",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 18
+        },
+        "costSummary": {
+          "cost": 0.0000072,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "USE1-Requests",
+      "operation": "ListAliases",
+      "location": "us-east-1",
+      "usageId": "e661d32e-6752-4551-be79-149fd0e9d3c2",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.0004,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "USE1-Requests",
+        "operation": "ListAliases",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.0004,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "CreateTopic",
+      "location": "ap-south-1",
+      "usageId": "e7020766-1c66-4f61-8a1b-135ab7b7bdde",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 5
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "CreateTopic",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 5
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "HeadBucket",
+      "location": "ap-south-1",
+      "usageId": "e9e89318-7dda-4339-99d1-af1f35ca37ea",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 50
+      },
+      "costSummary": {
+        "cost": 0.00002,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "HeadBucket",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 50
+        },
+        "costSummary": {
+          "cost": 0.00002,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadLogProps",
+      "location": "ap-south-1",
+      "usageId": "ec4d8490-fd21-4c86-b20f-e435e55131f0",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 29
+      },
+      "costSummary": {
+        "cost": 0.0000116,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadLogProps",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 29
+        },
+        "costSummary": {
+          "cost": 0.0000116,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "us-east-1-KMS-Requests",
+      "operation": "ListKeys",
+      "location": "us-east-1",
+      "usageId": "efed00ad-d479-419e-adb8-0ba306dff1ae",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.000006,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "us-east-1-KMS-Requests",
+        "operation": "ListKeys",
+        "location": "us-east-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonApiGateway",
+      "usageType": "APS3-ApiGatewayRequest",
+      "operation": "ApiGatewayRequest",
+      "location": "ap-south-1",
+      "usageId": "f0679058-b337-455f-808b-18e9d9e2fbec",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "APS3-AmazonApiGateway-Request",
+        "amount": 15
+      },
+      "costSummary": {
+        "cost": 0.0000525,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonApiGateway",
+        "usageType": "APS3-ApiGatewayRequest",
+        "operation": "ApiGatewayRequest",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 15
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "WriteBucketPublicAccessBlock",
+      "location": "ap-south-1",
+      "usageId": "f3134b07-047d-4a29-8237-37f8e3d0ff2a",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 10
+      },
+      "costSummary": {
+        "cost": 0.00005,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "WriteBucketPublicAccessBlock",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 10
+        },
+        "costSummary": {
+          "cost": 0.00005,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "ap-south-1-KMS-Requests",
+      "operation": "Decrypt",
+      "location": "ap-south-1",
+      "usageId": "f3226543-48ab-4bf8-947d-de5cca4b3341",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 6
+      },
+      "costSummary": {
+        "cost": 0.000018,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "awskms",
+        "usageType": "ap-south-1-KMS-Requests",
+        "operation": "Decrypt",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 6
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonSNS",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "Unsubscribe",
+      "location": "ap-south-1",
+      "usageId": "f452703a-ac37-4c33-8c3c-d08bfe63db9d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 1
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonSNS",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "Unsubscribe",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 1
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "USW2-Requests-Tier1",
+      "operation": "ListMRAPs",
+      "location": "us-west-2",
+      "usageId": "f46a0fa1-685d-46cf-a226-8cfbc6cb3c71",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "USW2-Requests-Tier1",
+        "operation": "ListMRAPs",
+        "location": "us-west-2",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-DataTransfer-Out-Bytes",
+      "operation": "ReadBucketPolicy",
+      "location": "ap-south-1",
+      "usageId": "f82f0ed6-8c98-468c-bc19-b4d984450c93",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "GB",
+        "amount": 0.000001559
+      },
+      "costSummary": {
+        "cost": 1.703987e-7,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-DataTransfer-Out-Bytes",
+        "operation": "ReadBucketPolicy",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "GB",
+          "amount": 0.000001559
+        },
+        "costSummary": {
+          "cost": 0,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier2",
+      "operation": "ReadBucketPolicy",
+      "location": "ap-south-1",
+      "usageId": "fb3da649-fff3-49ef-91f6-6f4571b26c01",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 19
+      },
+      "costSummary": {
+        "cost": 0.0000076,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier2",
+        "operation": "ReadBucketPolicy",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 19
+        },
+        "costSummary": {
+          "cost": 0.0000076,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AmazonS3",
+      "usageType": "APS3-Requests-Tier1",
+      "operation": "ListBucket",
+      "location": "ap-south-1",
+      "usageId": "fe1f667a-dec9-4bc9-a454-dbb5a380db5d",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 11
+      },
+      "costSummary": {
+        "cost": 0.000055,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AmazonS3",
+        "usageType": "APS3-Requests-Tier1",
+        "operation": "ListBucket",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 11
+        },
+        "costSummary": {
+          "cost": 0.000055,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "AWSSecretsManager",
+      "usageType": "APS3-AWSSecretsManagerAPIRequest",
+      "operation": "ListSecrets",
+      "location": "ap-south-1",
+      "usageId": "fe352af8-2bbf-48a7-8b30-ae08865e3a6c",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "API Requests",
+        "amount": 2
+      },
+      "costSummary": {
+        "cost": 0.00001,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "AWSSecretsManager",
+        "usageType": "APS3-AWSSecretsManagerAPIRequest",
+        "operation": "ListSecrets",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "API Requests",
+          "amount": 2
+        },
+        "costSummary": {
+          "cost": 0.00001,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "serviceCode": "PaymentCryptography",
+      "usageType": "APS3-Requests",
+      "operation": "",
+      "location": "ap-south-1",
+      "usageId": "fec13033-a02f-4fa2-8829-2264af2a93f2",
+      "usageAccountId": 446041033627,
+      "accountName": "Arjun Sharma",
+      "group": "CampusPulse",
+      "quantity": {
+        "unit": "Requests",
+        "amount": 0
+      },
+      "costSummary": {
+        "cost": 0,
+        "currency": "USD",
+        "status": "historical"
+      },
+      "historicalUsage": {
+        "serviceCode": "PaymentCryptography",
+        "usageType": "APS3-Requests",
+        "operation": "",
+        "location": "ap-south-1",
+        "usageAccountId": 446041033627,
+        "accountName": "",
+        "billInterval": {
+          "start": "December 6, 2026",
+          "end": "December 6, 2026"
+        },
+        "quantity": {
+          "unit": "Requests",
+          "amount": 0
+        },
+        "costSummary": {
+          "cost": -0.0008,
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}
