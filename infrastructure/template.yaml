@@ -42,6 +42,9 @@ Globals:
         # prod only accepts calls from its own website; dev stays open for local development
         ALLOWED_ORIGIN: !If [IsProd, !GetAtt FrontendBucket.WebsiteURL, "*"]
         ENVIRONMENT: !Ref Environment
+        # Release marker. Lambda only publishes a new version when the function really changes,
+        # so bumping this value (or any backend code) triggers a new version and a canary release.
+        RELEASE_VERSION: "1.1.0"
     Tags:
       Project: CampusPulse
       Environment: !Ref Environment
