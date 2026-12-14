@@ -808,3 +808,5 @@ Outputs:
     Description: CloudWatch dashboard for this environment
     Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards:name=${CampusPulseDashboard}"
     # hi my name is this 
+    # this is the example for pipeline 
+    
